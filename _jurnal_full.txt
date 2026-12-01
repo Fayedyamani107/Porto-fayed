@@ -1,0 +1,148 @@
+[0] (Normal) Hyperparameter Optimization of Extreme Gradient Boosting (XGBoost) for Legal Document Classification
+[2] (Normal) Fayed Yamani1*, Lathifah Alfat1, MEng,
+[4] (Normal) 1 Department of Informatics, Universitas Pembangunan Jaya, South Tangerang, Indonesia
+[5] (Normal) 1* Corresponding Author’s Email: fayedyamani369@gmail.com
+[7] (Normal) Received, Revised, Accepted
+[9] (Normal) Abstract The proportion of legal documents in Indonesia, including rulings in the civil and criminal courts, is on the rise with the implementation of electronic court (E-Court) system. These texts, though thick and convoluted, will always be a serious bottleneck when classified, since it will take time and errors for different meanings. The method and the approach utilised in the present study were implemented using a combination of Natural Language Processing (NLP) and Extreme Gradient Boosting (XGBoost) algorithms to automate, provide accuracy and the efficient classification of legal documents. Some steps in the text Preprocessing of text can involve case folding, tokenization, stopsword removal by NLTK and Indonesian stemming by Sastrawi, including feature extraction using Term Frequency-Inverse Document Frequency (TF-IDF). These high-dimensional numerical vectors are passed in to the XGBoost classifier. In this application, it also renames a set of decision trees in sequential order, where gradient descent optimization was applied, allowing multiple classes to run iteratively and, adding built-in regularization (R1 & R2) for robust models, including for overfitting. EPI: We applied a Stratified Data Split scheme (80:20), using Max depth 3, Learning rate 0.01, N estimator 150 that found an accuracy rate of 98.75% and an F1-Score of 0.99. All of this demonstrates how the combined NLP and XGBoost can both be used effectively and neatly to manage large amounts of text, offering a large-scale solution for today’s digital jurisprudence.
+[10] (Normal) Keywords: Legal Document Classification, XGBoost, Natural Language Processing, TF-IDF, E-Court, Legal Tech.
+[12] (Normal) Abstrak
+[13] (Normal) Kata Kunci:
+[16] (Normal) PENDAHULUAN
+[17] (Normal) The development of Artificial Intelligence (AI) and Natural Language Processing (NLP) has become a cornerstone of the digital transformation within the legal sector (Legal Tech). In Indonesia, the Supreme Court has expanded the modernization of judicial administration through the E-Court system to realize the principles of simple, fast, and low-cost judicial proceedings (Sundusiyah & Hariyanto, 2022) . Alongside the implementation of this system, thousands of civil and criminal court judgment documents are uploaded digitally each year, generating a massive volume of unstructured text data (Engstrom & Vogt, 2022).
+[18] (Normal) Despite the abundance of electronic documents, the processes of grouping and analyzing case categories are still largely performed manually or based on simple rules. Legal documents possess distinct characteristics, such as very long sentence structures, rigid formal vocabulary, and specific legal clauses ranging from breach of contract and torts to criminal charges (Wicaksono et al., 2023). Consequently, manual classification is time-consuming and prone to inconsistency. Integrating an automated case-type prediction system using a computational approach has become an urgent necessity to support the operational efficiency of the courts (Zeng et al., 2025).
+[19] (Normal) Machine learning algorithm proven highly effective for high-dimensional text classification tasks is Extreme Gradient Boosting (XGBoost). This decision-tree-based ensemble learning algorithm features robust internal regularization mechanisms to prevent overfitting and possesses the ability to efficiently handle imbalanced datasets (Aziz et al., 2024). This study aims to implement a computational pipeline combining NLP and XGBoost to classify Indonesian-language legal documents into civil and criminal categories with high accuracy and stability.
+[20] (Normal) Literature Review
+[21] (Normal) Research on XGBoost has been conducted for a long time.  Study that has applied XGBoost is the one authored by wicaksono. The author uses the dataset of 450 pages to compare the classification of Industrial Relations Court (PHI) and non-PHI judgment documents based on their records: 255 PHI judgments 255 non-PHI judgments. The authors compare SVM and XGBoost to Bi-LSTM with TF-IDF features, while BLPYL performed most strongly on the following parameters, whereby 100% accuracy was achieved without any underfitting. First, after parameter optimization by random search XGBoost ranked second after parameter optimization(Wicaksono et al., 2023) .
+[22] (Normal) The method and practice-based analyses of the classes of civil court decisions have also been analysed using Legal-BERT and IndoLegal-BERT. All models were designed by one researcher with assistance from five other researchers, all of which were written on the Constitution of Indonesia's State of Justice (Masru’iyati Salma Izzah, 2026)  This was a large study, which used 500 civil court rulings and rulings from the webpage of the Supreme Court of the Republic of Indonesia and checked both models after and post fine-tuning to identify how appropriate both versions would be. The case was, after all, focused on verdict and core of claim. IndoLegal-BERT scored better than Legal-BERT in those conditions reviewed, which the authors pointed out is in part due to its prior education on Indonesian-language legal documents that they trained on (Aditya et al., 2024)
+[23] (Normal) Alternative methods exploit Natural Language Processing and Random Forest in court-decision prediction. The research utilised Text Preprocessing and Word2Vec and FastText features to convert 21,630 Indonesian Supreme Court rulings from PDF to XML in the text. It also found a range of accuracy levels of 63%–81% on the classification of penalty categories and 65%–80% on the regression of long-punishment(Nasution & Suprapto, 2025) .
+[24] (Normal) Text mining as a data mining instrument was used in another study to investigate the utility of court-decision classification. TF-IDF and logistic regression were employed in it to classify civil, criminal, and administrative cases, with 96% accuracy. Administrative cases were considered as more likely to misclassify whereas civil cases may follow with the terminology of their respective cases (Drakokhrust et al., 2025)
+[26] (Normal) Figure 1. Flowchart of the research.
+[27] (Normal) METODE PENELITIAN
+[28] (Normal) The dataset used in this study consists of Indonesian-language legal judgment documents sourced from the public judgment directory of the Supreme Court of the Republic of Indonesia (Nasution & Suprapto, 2025) . The flowchart of this research process is depicted in Figure 1.
+[29] (Normal) Dataset
+[30] (Normal) The document texts comprise the operative part of the judgment, legal reasoning, and case details, distributed evenly across civil and criminal categories. The result of data collection is a total of 400 files divided into two labels civil and criminal with 200 files in each court rulings from the Supreme Court of Indonesia. The percentages of data is illustrated in Figure 2. Table 1 (Case Data File and Label) maps ten types of legal case documents into two primary classification label categories: Civil and Criminal.
+[31] (Normal) Civil Label: This category comprises cases focused on resolving disputes regarding rights, assets, or agreements between parties. Cases falling under this label include those involving political parties, trademarks, bankruptcy, copyright, and arbitration.
+[32] (Normal) Criminal Label: This category encompasses cases involving criminal offenses or violations of public/state law. Data records under this label include cases related to ITE (Electronic Information and Transactions) violations, corruption, domestic violence, murder, and mining-related crimes.
+[33] (Normal) Table 1. Case Data File and Label
+[36] (Normal) Figure 2. Data percentage
+[37] (Normal) Preprocessing
+[38] (Normal) Raw legal document text undergoes a series of NLP cleaning and preprocessing stages to transform unstructured characters into a clean token structure (da Silva et al., 2023)
+[39] (Normal) Case Folding: Converting all characters in the text to lowercase and removing irrelevant symbols, numbers, and punctuation marks.
+[40] (Normal) Tokenizing: Breaking down long sentence sequences into separate, individual word tokens.
+[41] (Normal) Stopword Removal: Eliminating common words that appear frequently but lack contextual significance (such as 'yang', 'di', 'bahwa', 'oleh') using a word list from the NLTK library.
+[42] (Normal) Stemming: Converting words with affixes into their root forms using an Indonesian morphological analyzer based on the Sastrawi algorithm.
+[43] (Normal) After text cleaning, feature extraction was performed using the Term Frequency-Inverse Document Frequency (TF-IDF) method. TF-IDF calculates the relative weight of a word based on its frequency of occurrence within a document compared to the entire corpus (Alarfaj, 2026). This word-weight matrix subsequently served as the vector input for the XGBoost model.
+[44] (Normal) Modeling
+[45] (Normal) XGBoost minimizes the loss function through the incremental addition of decision trees (gradient boosting). This study employed a stratified data split scheme with a ratio of 80% training data and 20% testing data. The aim of the splitting experiment is to ensure a balanced and representative class distribution (Kurniawanda & Tobing, 2022)
+[46] (Normal) Evaluation
+[47] (Normal) Table 2 presents scenarios 1 through 5, which test variations in maximum depth using a learning rate of 0.01 and 150 estimators. For scenarios 6 through 9, we used a maximum depth of 3 with varying learning rates and an N-estimator of 150. Further testing for scenarios 10 through 15 using a max depth of 3, a learning rate of 0.01, and varying numbers of estimators.
+[48] (Normal) Table 2. Testing and evaluation scenario
+[50] (Normal) HASIL PENELITIAN DAN ANALISIS
+[51] (Normal) Figures 3(a), (b), and (c) present the accuracy test results for learning rate (LR), N-estimator (NE), and Max Depth (MD). The graph 3(a) illustrates the model's learning curve in relation to adjustments in the weight update rate (learning rate). Using a very low learning rate (0.001) resulted in a slow convergence process, meaning accuracy at the specified iteration count did not reach its full potential (0.9625). However, when the learning rate was increased to 0.01, the model successfully optimized feature weighting significantly, achieving the highest test accuracy (0.9875). Further increases to more aggressive learning rates (0.1 and 0.2) showed neither performance improvements nor declines, demonstrating that a learning rate of 0.01 was sufficiently optimal and stable to guide the loss function toward the global minimum without the risk of overshooting.
+[52] (Normal) The Figure 3 (b) illustrates the impact of increasing the number of n_estimators on training accuracy and test accuracy. In the initial phase (50 estimators), the model had not yet reached optimal convergence, as evidenced by the test accuracy being at its lowest level, approximately 0.9625. A significant improvement occurred when the number of estimators was raised to 150. at this point, test accuracy surged to reach a maximum saturation level of 0.9875. Further increases in the number of estimators (200, 250, 300, up to 350) yielded no performance gains on the test data (indicated by the flat red line), while training accuracy (the blue line) exhibited minor fluctuations before stabilizing. This indicates that adding trees beyond the 150 tree mark tends to be redundant, merely increasing computational load without enhancing the model's generalization capability.
+[53] (Normal) The Figure 3(c) illustrates the impact of increasing the number of decision trees (n_estimators) on training accuracy and test accuracy. In the initial phase (50 estimators), the model had not yet reached optimal convergence, as evidenced by the test accuracy being at its lowest level of approximately 0.9625. A significant improvement occurred when the number of estimators was raised to 150, at which point test accuracy surged to reach a maximum saturation point (0.9875). Further increases in the number of estimators (200, 250, 300, up to 350) yielded no performance gains on the test data (indicated by the flat red line), while training accuracy (the blue line) exhibited slight fluctuations before eventually stabilizing. This indicates that adding trees beyond 150 tends to be redundant, merely increasing computational load without enhancing the model's generalization capability.
+[55] (Normal) (a)
+[57] (Normal) (b)
+[59] (Normal) (c)
+[60] (Normal) Figure 3. present the accuracy test results for learning rate (LR), N-estimator (NE), and Max Depth (MD)
+[61] (Normal) Scenarios 1 through 5 (Evaluation of Max Depth Impact), the Learning Rate (LR) was fixed at 0.01 and the number of estimators (NE) at 150. Experiment shows that increasing the tree depth (max depth) from 1 (Scenario 1) to 3 (Scenario 2) resulted in a significant surge in Accuracy and F1-score, rising from 96.25% (F1: 96.24%) to 98.75%. However, further additional the depth to 5, 7, and 9 (Scenarios 3–5) yielded to stagnating at 98.75%. This indicates that the model reached an optimal saturation point at a max depth of 3, meaning that additional tree complexity did not contribute to the model's generalization capability.
+[62] (Normal) Scenarios 6 through 9 (Evaluation of Learning Rate Impact) keeping Max Depth (MD) constant at 3 and NE at 150, variations in the learning rate were tested. At a learning rate of 0.001 (Scenario 6), the model failed to fully converge, yielding an accuracy of only 96.25%. When the learning rate was increased to 0.01 (Scenario 7), model performance improved sharply, reaching a peak of 98.75%. This performance level remained stable, showing neither degradation nor further improvement when the parameter was raised to 0.1 and 0.2 (Scenarios 8–9).
+[63] (Normal) Scenarios 10 to 15 (Evaluation of the Effect of the Number of Estimators) assessed the stability of the decision tree iteration count by fixing the MD value at 3 and the LR at 0.01. Scenario 10 demonstrated that using 50 estimators yielded suboptimal performance (96.25%). A surge in performance reaching the maximum level (98.75%) was observed at 150 estimators (Scenario 11). Increasing the number of estimators up to 350 (Scenarios 12–15) proved redundant, as it provided no additional benefit to the Accuracy or F1-Score metrics.
+[64] (Normal) Scenario 11 is specifically highlighted in red, indicating that this configuration represents the most ideal and efficient model architecture (the optimal point). The combination of Max Depth = 3, Learning Rate = 0.01, and N Estimator = 150 was empirically shown to yield the best predictions (98.75% Accuracy and F1-Score) with the lowest computational load. Selecting a scenario with a higher number of estimators or greater depth than Scenario 11 would merely increase computation time without delivering any performance improvement.
+[65] (Normal) Table 3. Summary of Experimental Research
+[67] (Normal) Discussion
+[68] (Normal) Hyperparameter variation testing demonstrated that a tree depth setting of `max_depth = 5` combined with `n_estimators = 200` achieved an optimal balance between computational speed and prediction accuracy. Excessive tree depth (`max_depth > 7`) tended to introduce unnecessary complexity, whereas a shallow depth (`max_depth = 3`) slightly diminished the model's ability to capture complex legal phrases.
+[69] (Normal) Furthermore, employing an 80:20 data split ratio consistently yielded the most stable generalization performance compared to 70:30 or 90:10 ratios. These findings align with a comparative study by (Avivi, n.d.). confirming that the 80:20 ratio provides sufficient training data for the ensemble algorithm to extract causal patterns without compromising variance in the test data.
+[70] (Normal) Model interpretability was also enhanced through dominant feature analysis, which revealed that specific terms, such as 'defendant' (*tergugat*), 'breach of contract' (*wanprestasi*), 'criminal' (*pidana*), and 'article' (*pasal*)—contributed the highest weights to tree-splitting decisions(McCarroll et al., 2025) .
+[71] (Normal) KESIMPULAN
+[72] (Normal) Based on a series of experiments and hyperparameter evaluations involving the XGBoost algorithm for legal case document classification, model architecture optimization proved crucial for balancing predictive performance. Through variable isolation testing, this study identified the optimal configuration as a combination of `max_depth = 3`, `learning_rate = 0.01`, and `n_estimators = 150`, which yielded peak performance with an accuracy and F1-score of 98.75%. Evaluation curve analysis empirically demonstrated that increasing complexity beyond this configuration point was redundant; it merely increased computational load without improving the model's generalization capabilities. Consequently, the XGBoost algorithm, with the proposed hyperparameter adjustments, proved to be highly effective, efficient, and reliable for automating legal document classification tasks. This study successfully demonstrates that integrating Natural Language Processing (NLP) with the Extreme Gradient Boosting (XGBoost) algorithm is highly effective for classifying Indonesian-language legal documents.
+[73] (Normal) Several recommendations for future research are proposed: (1) Expanding classification categories to include more specific case subtypes, such as Industrial Relations Disputes (PHI), State Administrative Disputes (TUN), and Bankruptcy; (2) Exploring the use of deep contextual vector representations like Word2Vec, GloVe, or IndoBERT; and (3) Integrating the model into a web- or API-based E-Court application interface to assist court clerks in real-time case file categorization.
+[74] (Normal) PENGAKUAN
+[76] (Normal) DAFTAR PUSTAKA
+[77] (Normal) Aditya, C. S. K., Silabest, N., Wicaksono, G. W., & Hidayah, N. P. (2024). Classification of Civil Court Decision Documents Using Legal BERT and IndoLegal-BERT. 2024 Ninth International Conference on Informatics and Computing (ICIC), 1–6. https://doi.org/10.1109/ICIC64337.2024.10957129
+[78] (Normal) Alarfaj, F. K. (2026). Focusing on legal cases: Automatic classification of legal documents with sentence embeddings and deep learning models. PLOS One, 21(6), e0350673. https://doi.org/10.1371/journal.pone.0350673
+[79] (Normal) Avivi, E. (n.d.). Comparison of Five Machine Learning Algorithms for Early Detection of Alzheimer’s Disease.
+[80] (Normal) Aziz, R. M., Sharma, P., & Hussain, A. (2024). Machine Learning Algorithms for Crime Prediction under Indian Penal Code. Annals of Data Science, 11(1), 379–410. https://doi.org/10.1007/s40745-022-00424-6
+[81] (Normal) da Silva, M. V. J., Santana, E. E., Lobato, F. M. F., & Jacob Jr., A. F. L. (2023). Preprocessing Applied to Legal Text Mining: analysis and evaluation of the main techniques used. Anais Do XX Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2023), 1010–1021. https://doi.org/10.5753/eniac.2023.234555
+[82] (Normal) Drakokhrust, T., Lipianina-Honcharenko, K., Martsenko, N., Nadvynychna, T., Telka, M., & Semeshkin, A. (2025). Research on the Effectiveness of Court Decision Classification Based on Text Mining. 2025 IEEE 13th International Conference on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications (IDAACS), 225–232. https://doi.org/10.1109/IDAACS68557.2025.11322146
+[83] (Normal) Engstrom, D. F., & Vogt, R. (2022). The New Judicial Governance: Courts, Data, and the Future of Civil Justice. SSRN Electronic Journal. https://doi.org/10.2139/ssrn.4024511
+[84] (Normal) Kurniawanda, M. R., & Tobing, F. A. T. (2022). Analysis Sentiment Cyberbullying In Instagram Comments with XGBoost Method. IJNMT (International Journal of New Media Technology), 9(1), 28–34. https://doi.org/10.31937/ijnmt.v9i1.2670
+[85] (Normal) Masru’iyati Salma Izzah, I. (2026). &lt;b&gt;DIGITAL ACCELERATION IN THE JUSTICE SYSTEM: WEIGHING EFFECTIVENESS AND CHALLENGES E-COURT IN INDONESIA&lt;/b&gt; Journal Critical Legal System, 1(1). https://doi.org/10.68113/vjk8d843
+[86] (Normal) McCarroll, N., McShane, P., O’Connell, E., Curran, K., Singh, M., McNamee, E., Clist, A., & Brammer, A. (2025). Evaluating Shallow and Deep Learning Strategies for Legal Text Classification of Clauses in Non-Disclosure Agreements. SN Computer Science, 6(7), 784. https://doi.org/10.1007/s42979-025-04300-x
+[87] (Normal) Nasution, N., & Suprapto, S. (2025). Court Decision Prediction Model Using Natural Language Processing and Random Forest. IJCCS (Indonesian Journal of Computing and Cybernetics Systems), 19(3). https://doi.org/10.22146/ijccs.108377
+[88] (Normal) Sundusiyah, S., & Hariyanto, E. (2022). IMPLEMENTASI PERATURAN MAHKAMAH AGUNG TENTANG E-COURT UNTUK MEWUJUDKAN ASAS SEDERHANA, CEPAT DAN BIAYA RINGAN DI PENGADILAN AGAMA PAMEKASAN. Arena Hukum, 15(3), 471–498. https://doi.org/10.21776/ub.arenahukum.2022.01503.2
+[89] (Normal) Wicaksono, G. W., Nur Oktaviana, U., Noor Prasetyo, S., Intana Sari, T., Hidayah, N. P., Yunus, N. R., & Al-Fatih, S. (2023). Classification of Industrial Relations Dispute Court Verdict Document with XGBoost and Bidirectional LSTM. JOIV : International Journal on Informatics Visualization, 7(3–2), 1041. https://doi.org/10.30630/joiv.7.3-2.2373
+[90] (Normal) Zeng, B., Shang, X., Lu, R., & Zhang, Y. (2025). Particle swarm optimization-based NLP methods for optimizing automatic document classification and retrieval. PLOS One, 20(7), e0325851. https://doi.org/10.1371/journal.pone.0325851
+[131] (Normal) Lembar ini mohon dilengkapi data diri setiap penulis
+[134] (Normal) Catatan:
+[136] (List Paragraph) Lembar ini digunakan untuk proses komunikasi yang lebih cepat
+[137] (List Paragraph) Lembar identitas tidak akan ditampilkan saat naskah telah terbit
+[138] (List Paragraph) Kolom Penulis n dapat ditambah sesuai jumlah penulis
+TABLES:4
+--- TABLE 0 (11x2) ---
+Case Data File | Label
+Political Party Case | Civil
+Trademark Special Case | Civil
+Bankruptcy Special Case | Civil
+Copyright Special Case | Civil
+Arbitration Special Case | Civil
+ITE Special Case | Criminal
+Corruption Special Case | Criminal
+Domestic Violence Special Case | Criminal
+Murder Special Case | Criminal
+Mining Special Case | Criminal
+--- TABLE 1 (16x4) ---
+Scenario | Max Depth | Learning Rate | N estimator
+1 | 1 | 0.01 | 150
+2 | 3 | 0.01 | 150
+3 | 5 | 0.01 | 150
+4 | 7 | 0.01 | 150
+5 | 9 | 0.01 | 150
+6 | 3 | 0.001 | 150
+7 | 3 | 0.01 | 150
+8 | 3 | 0.1 | 150
+9 | 3 | 0.2 | 150
+10 | 3 | 0.01 | 50
+11 | 3 | 0.01 | 150
+12 | 3 | 0.01 | 200
+13 | 3 | 0.01 | 250
+14 | 3 | 0.01 | 300
+15 | 3 | 0.01 | 350
+--- TABLE 2 (16x6) ---
+Sc | MD | LR | NE | Acc (%) | F1(%)
+1 | 1 | 0.01 | 150 | 96.25 | 96.24
+2 | 3 | 0.01 | 150 | 98.75 | 98.75
+3 | 5 | 0.01 | 150 | 98.75 | 98.75
+4 | 7 | 0.01 | 150 | 98.75 | 98.75
+5 | 9 | 0.01 | 150 | 98.75 | 98.75
+6 | 3 | 0.001 | 150 | 96.25 | 96.24
+7 | 3 | 0.01 | 150 | 98.75 | 98.75
+8 | 3 | 0.1 | 150 | 98.75 | 98.75
+9 | 3 | 0.2 | 150 | 98.75 | 98.75
+10 | 3 | 0.01 | 50 | 96.25 | 96.24
+11 | 3 | 0.01 | 150 | 98.75 | 98.75
+12 | 3 | 0.01 | 200 | 98.75 | 98.75
+13 | 3 | 0.01 | 250 | 98.75 | 98.75
+14 | 3 | 0.01 | 300 | 98.75 | 98.75
+15 | 3 | 0.01 | 350 | 98.75 | 98.75
+--- TABLE 3 (20x3) ---
+Nama Penulis 1 | : | …………………………………………………………………………………………………...
+Afiliasi | : | …………………………………………………………………………………………………...
+Email | : | …………………………………………………………………………………………………...
+No. Whatsapp | : | …………………………………………………………………………………………………...
+ |  | 
+Nama Penulis 2 | : | …………………………………………………………………………………………………...
+Afiliasi | : | …………………………………………………………………………………………………...
+Email | : | …………………………………………………………………………………………………...
+No. Whatsapp | : | …………………………………………………………………………………………………...
+ |  | 
+Nama Penulis 3 | : | …………………………………………………………………………………………………...
+Afiliasi | : | …………………………………………………………………………………………………...
+Email | : | …………………………………………………………………………………………………...
+No. Whatsapp | : | …………………………………………………………………………………………………...
+ |  | 
+Nama Penulis n | : | …………………………………………………………………………………………………...
+Afiliasi | : | …………………………………………………………………………………………………...
+Email | : | …………………………………………………………………………………………………...
+No. Whatsapp | : | …………………………………………………………………………………………………...
+ |  | 

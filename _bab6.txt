@@ -1,0 +1,64 @@
+[443] (Heading 1) BAB VI
+PENUTUP
+
+[444] (Heading 2) 6.1 Kesimpulan
+
+[445] (Isi) Berdasarkan serangkaian eksperimen dan evaluasi hyperparameter yang melibatkan algoritme XGBoost untuk klasifikasi dokumen kasus hukum, optimasi arsitektur model terbukti sangat menentukan keseimbangan kinerja prediktif. Melalui pengujian isolasi variabel, penelitian ini mengidentifikasi konfigurasi optimal berupa kombinasi max_depth = 3, learning_rate = 0,01, dan n_estimators = 150, yang menghasilkan kinerja puncak dengan akurasi dan F1-score sebesar 98,75%. Analisis kurva evaluasi secara empiris menunjukkan bahwa penambahan kompleksitas di luar titik konfigurasi tersebut bersifat redundan; hal itu semata-mata menambah beban komputasi tanpa memperbaiki kemampuan generalisasi model. Dengan demikian, algoritme XGBoost dengan pengaturan hyperparameter yang diusulkan terbukti sangat efektif, efisien, dan andal untuk mengotomatiskan tugas klasifikasi dokumen hukum.
+
+[446] (Isi) Dengan demikian, keempat tujuan penelitian yang dirumuskan pada Bab I telah terjawab. Pipeline kombinasi NLP dan XGBoost berhasil diimplementasikan dan menghasilkan klasifikasi dengan tingkat keyakinan yang tinggi, tahapan penyiapan data terbukti sesuai untuk karakteristik dokumen hukum, pengujian lima belas skenario memberikan peta lengkap pengaruh ketiga hyperparameter, dan konfigurasi optimal beserta alasannya telah ditetapkan berdasarkan angka yang dapat diperiksa. Jawaban atas keempat tujuan tersebut sekaligus menutup permasalahan yang menjadi latar belakang penelitian ini.
+
+[447] (Isi) Penelitian ini juga berhasil membuktikan bahwa integrasi Natural Language Processing (NLP) dengan algoritme Extreme Gradient Boosting (XGBoost) sangat efektif untuk mengklasifikasikan dokumen hukum berbahasa Indonesia. Melalui tahapan pra-pemrosesan teks dan ekstraksi fitur TF-IDF yang dipadukan dengan skema stratified data split 80:20, model mampu membedakan dokumen putusan perdata dan pidana dengan akurasi tinggi dan konsisten. Hasil tersebut menunjukkan bahwa kombinasi NLP dan XGBoost dapat digunakan secara efektif untuk mengelola volume teks yang besar, sekaligus menawarkan solusi berskala besar bagi kebutuhan yurisprudensi digital masa kini.
+
+[448] (Isi) Pembuktian tersebut memiliki makna praktis bagi pengelolaan dokumen putusan. Integrasi yang bekerja menunjukkan bahwa pengolahan teks dan pengambilan keputusan kategori dapat dirangkai menjadi satu proses yang tidak terputus, sehingga pengelompokan koleksi dokumen tidak lagi bergantung pada pembacaan manual satu per satu. Pada gilirannya, proses semacam ini membuka pintu bagi layanan penelusuran dan penyaringan yang lebih responsif bagi siapa pun yang bekerja dengan dokumen hukum.
+
+[449] (Isi) Secara keseluruhan, penelitian ini menjawab kebutuhan yang dirumuskan pada latar belakang masalah: kebutuhan akan mekanisme klasifikasi dokumen hukum yang otomatis, akurat, dan efisien di tengah melimpahnya dokumen putusan pada era E-Court. Pipeline NLP dan XGBoost yang dibangun, beserta pemetaan titik optimal dan titik saturasi hyperparameter, menyediakan dasar yang terukur bagi pemanfaatan klasifikasi otomatis tersebut dalam praktik peradilan maupun penelitian lanjutan di bidang Legal Tech.
+
+[450] (Isi) Dengan demikian, kedudukan hasil penelitian dapat dirumuskan sebagai penyedia fondasi dan pembanding. Fondasi, karena konfigurasi dan tahapan yang telah teruji dapat dipakai langsung oleh pekerjaan berikutnya; pembanding, karena angka kinerja yang dicapainya memberi titik ukur bagi upaya perbaikan di masa mendatang. Kedua fungsi tersebut menjadikan hasil penelitian tetap relevan justru ketika pengembangan lanjutan mulai dijalankan.
+
+[451] (Heading 2) 6.2 Saran
+
+[452] (Isi) Berdasarkan kesimpulan di atas, beberapa rekomendasi untuk penelitian selanjutnya diusulkan sebagai berikut:
+
+[453] (Isi) Ketiga rekomendasi tersebut disusun untuk menjawab keterbatasan yang telah diakui secara terbuka pada bab hasil. Setiap keterbatasan dipetakan ke satu arah pengembangan yang menutupnya, sehingga daftar saran tidak berupa keinginan yang berdiri sendiri, melainkan kelanjutan yang logis dari temuan. Cara penyusunan semacam ini menjaga kesinambungan antara apa yang sudah dicapai dan apa yang dianjurkan untuk dikerjakan selanjutnya.
+
+[454] (IsiList) 1. Memperluas kategori klasifikasi ke subjenis kasus yang lebih spesifik, seperti Sengketa Hubungan Industrial (PHI), Sengketa Tata Usaha Negara (TUN), dan Pailit, sehingga model dapat membantu pengelompokan berkas perkara secara lebih rinci.
+
+[455] (IsiList) 2. Mengeksplorasi penggunaan representasi vektor kontekstual yang lebih dalam seperti Word2Vec, GloVe, atau IndoBERT sebagai pembanding terhadap representasi TF-IDF yang digunakan dalam penelitian ini.
+
+[456] (IsiList) 3. Mengintegrasikan model ke dalam antarmuka aplikasi E-Court berbasis web maupun API untuk membantu pengelola berkas perkara melakukan kategorisasi berkas secara waktu nyata.
+
+[457] (Isi) Saran terakhir ini menandai jarak yang memang harus ditempuh antara model akademik dan sistem yang dipakai banyak orang. Model yang telah diuji di lingkungan penelitian perlu dibungkus antarmuka yang nyaman, dijaga mutunya pada pemakaian berkelanjutan, dan disesuaikan dengan alur kerja pengguna sesungguhnya. Penelitian ini menyediakan komponen intinya, dan sisa pekerjaan tersebut merupakan ladang bagi pengembangan lanjutan yang tidak kalah berharga.
+
+[458] (Isi) Dengan ketiga arah pengembangan tersebut, hasil penelitian ini diharapkan dapat menjadi fondasi bagi pembangunan sistem klasifikasi dokumen hukum Indonesia yang semakin lengkap, akurat, dan siap digunakan dalam praktik peradilan.
+
+[459] (Isi) Urutan ketiga saran tersebut juga mencerminkan prioritas yang bertingkat. Perluasan kategori klasifikasi memberikan dampak kegunaan yang paling langsung bagi pengelolaan perkara, penggantian representasi fitur membuka kemungkinan peningkatan atau pembandingan kinerja lebih lanjut, dan integrasi ke aplikasi menuntaskan jarak antara hasil penelitian dan pemakaiannya di lapangan. Ketiganya berdiri di atas fondasi yang sama, yaitu pipeline dan konfigurasi model yang telah teruji pada penelitian ini.
+
+[461] (Heading 1) DAFTAR PUSTAKA
+
+[462] (Pustaka) Aditya, C. S. K., Silabest, N., Wicaksono, G. W., & Hidayah, N. P. (2024). Classification of Civil Court Decision Documents Using Legal BERT and IndoLegal-BERT. 2024 Ninth International Conference on Informatics and Computing (ICIC), 1–6. https://doi.org/10.1109/ICIC64337.2024.10957129
+
+[463] (Pustaka) Alarfaj, F. K. (2026). Focusing on legal cases: Automatic classification of legal documents with sentence embeddings and deep learning models. PLOS One, 21(6), e0350673. https://doi.org/10.1371/journal.pone.0350673
+
+[464] (Pustaka) Avivi, E. (n.d.). Comparison of Five Machine Learning Algorithms for Early Detection of Alzheimer’s Disease.
+
+[465] (Pustaka) Aziz, R. M., Sharma, P., & Hussain, A. (2024). Machine Learning Algorithms for Crime Prediction under Indian Penal Code. Annals of Data Science, 11(1), 379–410. https://doi.org/10.1007/s40745-022-00424-6
+
+[466] (Pustaka) da Silva, M. V. J., Santana, E. E., Lobato, F. M. F., & Jacob Jr., A. F. L. (2023). Preprocessing Applied to Legal Text Mining: analysis and evaluation of the main techniques used. Anais Do XX Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2023), 1010–1021. https://doi.org/10.5753/eniac.2023.234555
+
+[467] (Pustaka) Drakokhrust, T., Lipianina-Honcharenko, K., Martsenko, N., Nadvynychna, T., Telka, M., & Semeshkin, A. (2025). Research on the Effectiveness of Court Decision Classification Based on Text Mining. 2025 IEEE 13th International Conference on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications (IDAACS), 225–232. https://doi.org/10.1109/IDAACS68557.2025.11322146
+
+[468] (Pustaka) Engstrom, D. F., & Vogt, R. (2022). The New Judicial Governance: Courts, Data, and the Future of Civil Justice. SSRN Electronic Journal. https://doi.org/10.2139/ssrn.4024511
+
+[469] (Pustaka) Kurniawanda, M. R., & Tobing, F. A. T. (2022). Analysis Sentiment Cyberbullying In Instagram Comments with XGBoost Method. IJNMT (International Journal of New Media Technology), 9(1), 28–34. https://doi.org/10.31937/ijnmt.v9i1.2670
+
+[470] (Pustaka) Masru’iyati Salma Izzah, I. (2026). DIGITAL ACCELERATION IN THE JUSTICE SYSTEM: WEIGHING EFFECTIVENESS AND CHALLENGES E-COURT IN INDONESIA. Journal Critical Legal System, 1(1). https://doi.org/10.68113/vjk8d843
+
+[471] (Pustaka) McCarroll, N., McShane, P., O’Connell, E., Curran, K., Singh, M., McNamee, E., Clist, A., & Brammer, A. (2025). Evaluating Shallow and Deep Learning Strategies for Legal Text Classification of Clauses in Non-Disclosure Agreements. SN Computer Science, 6(7), 784. https://doi.org/10.1007/s42979-025-04300-x
+
+[472] (Pustaka) Nasution, N., & Suprapto, S. (2025). Court Decision Prediction Model Using Natural Language Processing and Random Forest. IJCCS (Indonesian Journal of Computing and Cybernetics Systems), 19(3). https://doi.org/10.22146/ijccs.108377
+
+[473] (Pustaka) Sundusiyah, S., & Hariyanto, E. (2022). IMPLEMENTASI PERATURAN MAHKAMAH AGUNG TENTANG E-COURT UNTUK MEWUJUDKAN ASAS SEDERHANA, CEPAT DAN BIAYA RINGAN DI PENGADILAN AGAMA PAMEKASAN. Arena Hukum, 15(3), 471–498. https://doi.org/10.21776/ub.arenahukum.2022.01503.2
+
+[474] (Pustaka) Wicaksono, G. W., Nur Oktaviana, U., Noor Prasetyo, S., Intana Sari, T., Hidayah, N. P., Yunus, N. R., & Al-Fatih, S. (2023). Classification of Industrial Relations Dispute Court Verdict Document with XGBoost and Bidirectional LSTM. JOIV : International Journal on Informatics Visualization, 7(3–2), 1041. https://doi.org/10.30630/joiv.7.3-2.2373
+
+[475] (Pustaka) Zeng, B., Shang, X., Lu, R., & Zhang, Y. (2025). Particle swarm optimization-based NLP methods for optimizing automatic document classification and retrieval. PLOS One, 20(7), e0325851. https://doi.org/10.1371/journal.pone.0325851

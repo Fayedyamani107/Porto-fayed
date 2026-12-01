@@ -1,0 +1,37 @@
+﻿===== C:\Users\MyBook Hype AMD\Downloads\Laporan TA fayed.docx paras 476 tables 8
+'Normal' OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+'Normal' Disusun oleh:
+'Normal' Fayed Yamani
+'Normal' (2022071017)
+'Normal' Tugas Akhir
+'Normal' PROGRAM STUDI INFORMATIKA
+'Normal' FAKULTAS TEKNOLOGI DAN DESAIN
+'Normal' UNIVERSITAS PEMBANGUNAN JAYA
+'Normal' TANGERANG SELATAN
+'Normal' 2025
+'Heading 1' LEMBAR PERSETUJUAN DOSEN PEMBIMBING TUGAS AKHIR
+'Normal' OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+'Normal' Nama	: Fayed Yamani
+'Normal' NIM	: 2022071017
+'Normal' Program Studi	: Informatika
+'Normal' Telah diperiksa dan disetujui untuk diajukan dan dipertahankan dalam Sidang Tugas Akhir guna memperoleh gelar Sarjana Ko
+'Normal' Tangerang Selatan, ..........................
+'Normal' Menyetujui:
+'Heading 1' LEMBAR PENGESAHAN TUGAS AKHIR
+'Normal' OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+===== C:\Users\MyBook Hype AMD\Downloads\a_Proposal Final_Fayed.docx paras 401 tables 4
+'Body Text' KLASIFIKASI DOKUMEN HUKUM MENGGUNAKAN ALGORITMA XGBOOST DAN PEMROSESAN BAHASA ALAMI (NLP)
+'Normal' Disusun oleh:
+'Normal' Fayed Yamani (2022071017)
+'Heading 4' Tugas Akhir
+'Body Text' PROGRAM STUDI INFORMATIKA FAKULTAS TEKNOLOGI DAN DESAIN UNIVERSITAS PEMBANGUNAN JAYA TANGERANG SELATAN
+'Heading 2' 2025
+'Heading 2' ABSTRAK
+'Heading 4' Klasifikasi Dokumen Hukum Menggunakan Algoritma XGBoost dan Pemrosesan Bahasa Alami (NLP)
+'Normal' Fayed Yamani
+'Body Text' Pada penelitian ini, sebuah sistem otomatis telah diciptakan untuk mengklasifikasikan dokumen hukum dengan memanfaatkan 
+'Body Text' klasifikasi dokumen yang sebelumnya dilakukan secara manual dan memakan waktu bisa dipercepat.
+'Normal' Kata Kunci: XGBoost, Pemrosesan Bahasa Alami, Klasifikasi Teks, Dokumen Hukum.
+'Heading 2' ABSTRACT
+'Heading 4' Legal Document Classification Using XGBoost Algorithm and Natural Language Processing (NLP)
+'Normal' Fayed Yamani

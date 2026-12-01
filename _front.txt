@@ -1,0 +1,211 @@
+[3] (Normal) OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+
+[6] (Normal) Disusun oleh:
+
+[7] (Normal) Fayed Yamani
+
+[8] (Normal) (2022071017)
+
+[11] (Normal) Tugas Akhir
+
+[15] (Normal) PROGRAM STUDI INFORMATIKA
+
+[16] (Normal) FAKULTAS TEKNOLOGI DAN DESAIN
+
+[17] (Normal) UNIVERSITAS PEMBANGUNAN JAYA
+
+[18] (Normal) TANGERANG SELATAN
+
+[19] (Normal) 2025
+
+[21] (Heading 1) LEMBAR PERSETUJUAN DOSEN PEMBIMBING TUGAS AKHIR
+
+[23] (Normal) OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+
+[25] (Normal) Nama	: Fayed Yamani
+
+[26] (Normal) NIM	: 2022071017
+
+[27] (Normal) Program Studi	: Informatika
+
+[29] (Normal) Telah diperiksa dan disetujui untuk diajukan dan dipertahankan dalam Sidang Tugas Akhir guna memperoleh gelar Sarjana Komputer Strata Satu pada Program Studi Informatika, Fakultas Teknologi dan Desain, Universitas Pembangunan Jaya.
+
+[31] (Normal) Tangerang Selatan, ..........................
+
+[32] (Normal) Menyetujui:
+
+[37] (Heading 1) LEMBAR PENGESAHAN TUGAS AKHIR
+
+[39] (Normal) OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+
+[41] (Normal) TUGAS AKHIR
+
+[43] (Normal) Nama	: Fayed Yamani
+
+[44] (Normal) NIM	: 2022071017
+
+[46] (Normal) Telah dinyatakan lulus dalam ujian Sarjana
+
+[47] (Normal) Pada Hari/Tanggal: .............................
+
+[51] (Normal) Mengetahui:
+
+[54] (Heading 1) SURAT PERNYATAAN MENGENAI ORIGINALITAS TUGAS AKHIR, KESEDIAAN PUBLIKASI DAN PELIMPAHAN HAK CIPTA
+
+[56] (Normal) Saya mahasiswa Universitas Pembangunan Jaya, yang bertanda tangan di bawah ini:
+
+[57] (Normal) Nama Mahasiswa	: Fayed Yamani
+
+[58] (Normal) NIM	: 2022071017
+
+[59] (Normal) Program Studi	: Informatika
+
+[61] (Normal) Menyatakan dengan sesungguhnya bahwa hasil Tugas Akhir saya yang berjudul:
+
+[62] (Normal) OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+
+[64] (IsiList) 1. Adalah benar-benar merupakan hasil karya saya sendiri. Apabila di kemudian hari diketahui bahwa Tugas Akhir ini merupakan hasil plagiarisme, maka saya bersedia menerima sanksi berupa pembatalan kelulusan dan atau pencabutan gelar Sarjana yang saya peroleh.
+
+[65] (IsiList) 2. Adalah benar karya saya dengan arahan dari Tim pembimbing dan belum pernah diajukan dalam bentuk apapun kepada Perguruan Tinggi mana pun. Sumber informasi yang berasal atau dikutip dari karya yang diterbitkan maupun tidak diterbitkan dari penulis lain telah disebutkan dalam teks dan dicantumkan dalam Daftar Pustaka di bagian akhir Tugas Akhir ini. Dengan ini saya melimpahkan Hak Cipta dari Tugas Akhir saya kepada Universitas Pembangunan Jaya dan memberikan hak pada Universitas Pembangunan Jaya untuk mempublikasikan Tugas Akhir saya baik secara daring (online) ataupun cetak.
+
+[66] (Isi) Demikian surat pernyataan ini saya buat untuk dipergunakan sebagaimana mestinya.
+
+[68] (Normal) Tangerang Selatan, …………………………  20…...
+
+[69] (Normal) Peneliti,
+
+[71] (Heading 1) ABSTRAK
+
+[73] (Normal) OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM
+
+[74] (Normal) Fayed Yamani
+
+[75] (Normal) Program Studi Informatika, Universitas Pembangunan Jaya
+
+[77] (Normal) Proporsi dokumen hukum di Indonesia, termasuk putusan pada pengadilan perdata dan pidana, terus meningkat seiring dengan penerapan sistem electronic court (E-Court). Teks-teks tersebut, meskipun tebal dan berbelit-belit, akan selalu menjadi hambatan serius pada saat diklasifikasikan, karena proses tersebut akan memakan waktu dan menimbulkan kesalahan atas makna yang berbeda. Metode dan pendekatan yang digunakan dalam penelitian ini diimplementasikan dengan mengombinasikan algoritme Natural Language Processing (NLP) dan Extreme Gradient Boosting (XGBoost) untuk mengotomatiskan, memberikan akurasi dan klasifikasi dokumen hukum yang efisien. Beberapa langkah dalam pra-pemrosesan teks meliputi case folding, tokenization, stopword removal dengan NLTK, dan stemming bahasa Indonesia dengan Sastrawi, termasuk ekstraksi fitur menggunakan Term Frequency-Inverse Document Frequency (TF-IDF). Vektor numerik berdimensi tinggi tersebut kemudian dimasukkan ke dalam pengklasifikasi XGBoost. Pada penerapan ini, model juga membangun sekumpulan pohon keputusan secara berurutan, dengan penerapan optimasi gradient descent, sehingga proses untuk kelas-kelas dapat berjalan secara iteratif serta menambahkan regularisasi bawaan (R1 dan R2) untuk model yang tangguh, termasuk terhadap overfitting. Kami menerapkan skema Stratified Data Split (80:20), menggunakan Max Depth 3, Learning Rate 0,01, dan N Estimator 150, yang menghasilkan tingkat akurasi 98,75% dan F1-Score 0,99. Semua ini menunjukkan bagaimana NLP dan XGBoost yang dikombinasikan dapat digunakan secara efektif dan rapi untuk mengelola jumlah teks yang besar, menawarkan solusi berskala besar bagi yurisprudensi digital masa kini.
+
+[79] (Normal) Kata kunci: Klasifikasi Dokumen Hukum, XGBoost, Natural Language Processing, TF-IDF, E-Court, Legal Tech.
+
+[81] (Heading 1) ABSTRACT
+
+[83] (Normal) HYPERPARAMETER OPTIMIZATION OF EXTREME GRADIENT BOOSTING (XGBOOST) FOR LEGAL DOCUMENT CLASSIFICATION
+
+[84] (Normal) Fayed Yamani
+
+[85] (Normal) Program Studi Informatika, Universitas Pembangunan Jaya
+
+[87] (Normal) The proportion of legal documents in Indonesia, including rulings in the civil and criminal courts, is on the rise with the implementation of electronic court (E-Court) system. These texts, though thick and convoluted, will always be a serious bottleneck when classified, since it will take time and errors for different meanings. The method and the approach utilised in the present study were implemented using a combination of Natural Language Processing (NLP) and Extreme Gradient Boosting (XGBoost) algorithms to automate, provide accuracy and the efficient classification of legal documents. Some steps in the text Preprocessing of text can involve case folding, tokenization, stopsword removal by NLTK and Indonesian stemming by Sastrawi, including feature extraction using Term Frequency-Inverse Document Frequency (TF-IDF). These high-dimensional numerical vectors are passed in to the XGBoost classifier. In this application, it also renames a set of decision trees in sequential order, where gradient descent optimization was applied, allowing multiple classes to run iteratively and, adding built-in regularization (R1 & R2) for robust models, including for overfitting. EPI: We applied a Stratified Data Split scheme (80:20), using Max depth 3, Learning rate 0.01, N estimator 150 that found an accuracy rate of 98.75% and an F1-Score of 0.99. All of this demonstrates how the combined NLP and XGBoost can both be used effectively and neatly to manage large amounts of text, offering a large-scale solution for today’s digital jurisprudence.
+
+[89] (Normal) Keywords: Legal Document Classification, XGBoost, Natural Language Processing, TF-IDF, E-Court, Legal Tech.
+
+[91] (Heading 1) KATA PENGANTAR
+
+[93] (Isi) Puji dan syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa, karena berkat limpahan rahmat dan karunia-NYA sehingga penulis dapat menyusun Tugas Akhir ini dengan baik dan tepat pada waktunya. Tugas Akhir dengan judul “OPTIMASI HYPERPARAMETER EXTREME GRADIENT BOOSTING (XGBOOST) UNTUK KLASIFIKASI DOKUMEN HUKUM” ini ditujukan untuk memenuhi persyaratan akademik guna memperoleh gelar Sarjana Komputer Strata Satu pada Program Studi Informatika, Fakultas Teknologi dan Desain, Universitas Pembangunan Jaya, Tangerang Selatan.
+
+[94] (Isi) Tugas Akhir ini dibuat dengan berbagai observasi dan beberapa bantuan dari berbagai pihak untuk membantu menyelesaikan tantangan dan hambatan selama mengerjakan Tugas Akhir ini. Oleh karena itu, penulis mengucapkan terima kasih yang sebesar-besarnya kepada semua pihak yang telah membantu dalam penyusunan Tugas Akhir ini, yaitu kepada:
+
+[95] (IsiList) 1. Bapak/Ibu …………… Selaku Presiden Universitas Pembangunan Jaya
+
+[96] (IsiList) 2. Bapak/Ibu …………… Selaku Rektor Universitas Pembangunan Jaya
+
+[97] (IsiList) 3. Bapak/Ibu …………… Selaku Dekan Fakultas Teknologi dan Desain
+
+[98] (IsiList) 4. Bapak/Ibu …………… Selaku Kepala Program Studi Informatika
+
+[99] (IsiList) 5. …………………………………………
+
+[100] (IsiList) 6. …………………………………………
+
+[101] (Isi) Penulis menyadari bahwa Tugas Akhir ini masih kurang sempurna. Oleh karena itu, kritik dan saran dari pembaca sangat bermanfaat dan penulis harapkan untuk penyempurnaan Tugas Akhir ini.
+
+[102] (Isi) Penulis berharap agar Tugas Akhir ini dapat memberikan manfaat bagi semua pihak yang membacanya.
+
+[103] (Isi) Tangerang Selatan, ………………………
+
+[104] (Isi) Penulis
+
+[106] (Heading 1) DAFTAR ISI
+
+[107] (toc 1) LEMBAR PERSETUJUAN DOSEN PEMBIMBING TUGAS AKHIR	i
+
+[108] (toc 1) LEMBAR PENGESAHAN TUGAS AKHIR	ii
+
+[109] (toc 1) SURAT PERNYATAAN MENGENAI ORIGINALITAS TUGAS AKHIR, KESEDIAAN PUBLIKASI DAN PELIMPAHAN HAK CIPTA	iii
+
+[110] (toc 1) ABSTRAK	v
+
+[111] (toc 1) ABSTRACT	vi
+
+[112] (toc 1) KATA PENGANTAR	vii
+
+[113] (toc 1) DAFTAR ISI	viii
+
+[114] (toc 1) DAFTAR GAMBAR	x
+
+[115] (toc 1) DAFTAR TABEL	xi
+
+[116] (toc 1) BAB I PENDAHULUAN	1
+
+[117] (toc 2) 1.1 Latar Belakang Masalah	1
+
+[118] (toc 2) 1.2 Identifikasi Masalah	7
+
+[119] (toc 2) 1.3 Tujuan Penelitian	8
+
+[120] (toc 2) 1.4 Manfaat Penelitian	9
+
+[121] (toc 2) 1.5 Kebaruan Penelitian	10
+
+[122] (toc 2) 1.6 Kerangka Penulisan	11
+
+[123] (toc 1) BAB II TINJAUAN PUSTAKA	13
+
+[124] (toc 2) 2.1 Pencapaian Terdahulu	13
+
+[125] (toc 2) 2.2 Tinjauan Teoritis	17
+
+[126] (toc 1) BAB III METODE PENELITIAN	29
+
+[127] (toc 2) 3.1 Paradigma	29
+
+[128] (toc 2) 3.2 Metode Penelitian	31
+
+[129] (toc 1) BAB IV PERENCANAAN	38
+
+[130] (toc 2) 4.1 Langkah-langkah Penelitian	38
+
+[131] (toc 2) 4.2 Rancangan Pengujian	42
+
+[132] (toc 1) BAB V HASIL DAN PEMBAHASAN	46
+
+[133] (toc 2) 5.1 Hasil	46
+
+[134] (toc 2) 5.2 Pembahasan	53
+
+[135] (toc 1) BAB VI PENUTUP	59
+
+[136] (toc 2) 6.1 Kesimpulan	59
+
+[137] (toc 2) 6.2 Saran	60
+
+[138] (toc 1) DAFTAR PUSTAKA	62
+
+[141] (Heading 1) DAFTAR GAMBAR
+
+[142] (table of figures) Gambar 3.1 Persentase data penelitian	32
+
+[143] (table of figures) Gambar 4.1 Flowchart penelitian	39
+
+[144] (table of figures) Gambar 5.1 Hasil pengujian learning rate (LR)	47
+
+[145] (table of figures) Gambar 5.2 Hasil pengujian N-estimator (NE)	48
+
+[146] (table of figures) Gambar 5.3 Hasil pengujian Max Depth (MD)	49
+
+[149] (Heading 1) DAFTAR TABEL
+
+[150] (table of figures) Tabel 3.1 Berkas dan Label Data Kasus	32
+
+[151] (table of figures) Tabel 4.1 Skenario pengujian dan evaluasi	42
+
+[152] (table of figures) Tabel 5.1 Ringkasan penelitian eksperimen	53

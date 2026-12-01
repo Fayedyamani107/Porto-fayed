@@ -1,0 +1,525 @@
+===== Bab I.pdf pages 6
+---PAGE 1
+1 
+ 
+ 
+BAB I  
+PENDAHULUAN 
+ 
+ 
+1.1 Latar Belakang Masalah 
+Perkembangan teknologi informasi yang pesat telah membawa kemudahan 
+dalam berbagai aspek kehidupan, termasuk dalam pertukaran data dan komunikasi. 
+Namun, kemajuan ini juga dimanfaatkan oleh pihak-pihak yang tidak bertanggung 
+jawab untuk melakukan kejahatan siber. Salah satu metode yang sering digunakan 
+adalah penyebaran URL berbahaya, yaitu tautan yang dirancang untuk mengelabui 
+pengguna agar mengakses situs berbahaya yang dapat mencuri data pribadi atau 
+menginfeksi perangkat dengan malware. 
+ 
+Menurut Rafi (2023), serangan umumnya melibatkan teknik phishing dan 
+rekayasa sosial, dimana pelaku membuat domain yang menyerupai situs resmi. 
+Pengguna yang kurang waspada dapat diarahkan ke situs palsu yang tidak hanya 
+mencuri informasi sensitif seperti kredensial akun media sosial atau perbankan, 
+tetapi juga menyebarkan malware ke seluruh jaringan perangkat korban. Dampak 
+dari serangan ini sangat merugikan, mulai dari kerusakan sistem hingga hilangnya 
+data penting yang sulit dipulihkan. 
+ 
+Upaya pencegahan tradisional, seperti pelatihan kesadaran keamanan siber, 
+pemblokiran pop-up, dan penggunaan perangkat lunak antivirus, telah diterapkan 
+untuk mengurangi risiko serangan. Namun, pendekatan ini bersifat reaktif dan 
+memerlukan intervensi manual, sehingga kurang efektif dalam menghadapi 
+serangan yang semakin kompleks dan dinamis. Selain itu, banyak perangkat lunak 
+keamanan yang tidak mampu mendeteksi URL berbahaya baru tanpa pembaruan 
+yang terus-menerus. 
+ 
+
+---PAGE 2
+2 
+ 
+Seiring dengan perkembangan teknologi kecerdasan buatan, pendekatan 
+berbasis machine learning telah digunakan untuk meningkatkan deteksi ancaman 
+siber. Namun, banyak model yang masih memiliki keterbatasan dalam mengenali 
+pola teks yang kompleks dan konteks yang berubah-ubah. 
+ 
+Untuk mengatasi permasalahan tersebut, penelitian ini mengusulkan 
+integrasi Large Language Model (LLM) berbasis BERT ke dalam sistem Security 
+Information and Event Management (SIEM). LLM memiliki kemampuan dalam 
+memahami dan menganalisis pola bahasa alami secara mendalam, sehingga dapat 
+meningkatkan akurasi dalam mendeteksi URL berbahaya secara otomatis dan real-
+time. Dalam implementasinya, dataset yang terdiri dari URL aman dan berbahaya 
+akan digunakan untuk melatih model BERT. Model yang telah dilatih kemudian 
+diintegrasikan ke dalam sistem SIEM, yang memungkinkan deteksi dini terhadap 
+akses ke URL berbahaya dan memberikan respons aktif untuk mencegah potensi 
+serangan. 
+ 
+Penelitian ini menggunakan SIEM berbasis Wazuh, yang dikenal dapat 
+memantau keamanan, mendeteksi ancaman, dan menanggapi insiden secara real-
+time. Wazuh merupakan SIEM berbasis open-source yang memungkinkan 
+pengguna untuk mengembangkan sistem sesuai dengan kebutuhan yang diperlukan, 
+sehingga pengembangan pada penelitian ini menjadi optimal.  
+ 
+Dengan pendekatan ini, sistem keamanan siber diharapkan dapat beroperasi 
+secara proaktif dan adaptif terhadap ancaman yang terus berkembang. Tujuan dari 
+penelitian ini adalah merancang dan mengimplementasikan SIEM berbasis BERT 
+yang mampu mendeteksi dan memblokir URL berbahaya dengan akurasi tinggi dan 
+respons yang cepat, sehingga meningkatkan perlindungan terhadap ancaman siber 
+yang semakin kompleks. 
+ 
+
+---PAGE 3
+3 
+ 
+1.2 Identifikasi Masalah 
+Meningkatnya jumlah serangan siber di era digital menjadi ancaman serius 
+bagi keamanan data pengguna. Salah satu metode serangan yang paling umum 
+adalah melalui URL berbahaya, yaitu tautan yang secara sengaja dibuat untuk 
+mengarahkan pengguna ke situs berbahaya. Situs ini dapat digunakan untuk 
+mencuri informasi pribadi, menginfeksi perangkat dengan malware, hingga 
+mengakses sistem tanpa izin. Untuk itu, dibutuhkan pendekatan yang lebih adaptif 
+dan cerdas melalui pemanfaatan teknologi kecerdasan buatan, khususnya Large 
+Language Model (LLM) berbasis BERT. Integrasi BERT ke dalam sistem Security 
+Information and Event Management (SIEM) diharapkan dapat menjadi solusi 
+proaktif dalam mendeteksi dan mencegah akses ke URL berbahaya secara otomatis 
+dan real-time. 
+ 
+1.2.1 Rumusan masalah 
+Berdasarkan identifikasi masalah yang ditemukan,  penelitian ini 
+merumuskan masalah yaitu, “Bagaimana mengembangkan Security Information & 
+Event Management (SIEM) dengan Large Language Model berbasis BERT untuk 
+mendeteksi, memprediksi dan mencegah akses pada URL berbahaya?” 
+ 
+1.2.2 Batasan masalah  
+Batasan masalah pada penelitian ini: 
+a) Data URL berbahaya yang digunakan dalam pengujian pada Security 
+Information & Event Management (SIEM) harus diperbarui secara berkala, 
+seiring terus bermunculannya URL berbahaya yang belum diketahui. 
+b) Security Information & Event Management (SIEM) ini tidak bertujuan 
+untuk menggantikan solusi keamanan yang sudah ada, tetapi sebagai 
+tambahan lapisan keamanan tambahan untuk pengguna internet dalam 
+lingkup jaringan lokal. 
+ 
+ 
+
+---PAGE 4
+4 
+ 
+1.3 Tujuan Penelitian 
+Membangun dan mengimplementasikan layanan deteksi URL berbahaya 
+menggunakan Large Language Model (LLM) berbasis BERT, mengintegrasikan 
+seluruh sistem deteksi dan pemblokiran dengan Wazuh SIEM untuk monitoring, 
+alerting, pelaporan insiden keamanan, meminimalisir potensi akses pada phishing, 
+malware, dan ancaman berbasis URL lainnya serta menyediakan alert log terpusat 
+pada SIEM untuk analisis dan mitigasi insiden. 
+ 
+1.4 Manfaat Penelitian 
+Penelitian ini memiliki manfaat bagi tiga pihak: masyarakat, peneliti, dan 
+ilmu pengetahuan. Berikut adalah rangkuman dan penjelasan manfaat tersebut. 
+a) Manfaat bagi Masyarakat 
+Solusi otomatis yang tersedia untuk memperkuat keamanan jaringan 
+lokal—terutama di pemerintahan, sekolah, dan usaha kecil menengah—
+dengan memblokir URL berbahaya sebelum dapat diakses pengguna 
+merupakan manfaat praktis dari penelitian ini. Dengan menggabungkan 
+BERT ke dalam SIEM, risiko pencurian data pribadi, gangguan layanan, 
+dan penyebaran malware dapat diminimalisir. Sebagai hasilnya, 
+penerapan sistem ini diharapkan menurunkan tingkat insiden siber, 
+meningkatkan kepercayaan pengguna terhadap layanan online, dan 
+meningkatkan kesadaran proaktif masyarakat tentang keamanan 
+informasi. 
+ 
+b) Manfaat bagi Peneliti 
+Salah satu manfaat bagi peneliti dari penelitian ini adalah 
+meningkatkan kemampuan bidang informatika dalam bidang keamanan 
+siber dengan menerapkan dan menerapkan metode machine learning 
+untuk mendeteksi URL berbahaya yang berbahaya pada jaringan. 
+ 
+c) Manfaat bagi Ilmu Pengetahuan 
+Salah satu manfaat bagi ilmu pengetahuan dalam penelitian ini, yaitu 
+melakukan implementasi Security Information & Event Management 
+
+===== Daftar Isi.pdf pages 2
+---PAGE 1
+ix 
+ 
+DAFTAR ISI 
+ 
+PERSETUJUAN DOSEN PEMBIMBING TUGAS AKHIR ................... iii 
+LEMBAR PENGESAHAN TUGAS AKHIR ........................................... iv 
+SURAT 
+PERNYATAAN MENGENAI 
+ORIGINALITAS 
+TUGAS 
+AKHIR, KESEDIAAN PUBLIKASI DAN PELIMPAHAN HAK CIPTAv 
+KATA PENGANTAR ............................................................................... vi 
+ABSTRAK ................................................................................................ vii 
+ABSTRACT ............................................................................................. viii 
+DAFTAR ISI .............................................................................................. ix 
+DAFTAR GAMBAR ................................................................................. xi 
+DAFTAR TABEL ..................................................................................... xii 
+DAFTAR LAMPIRAN ............................................................................ xiii 
+BAB I  PENDAHULUAN .......................................................................... 1 
+1.1 
+Latar Belakang Masalah ................................................................ 1 
+1.2 
+Identifikasi Masalah ...................................................................... 3 
+1.3 
+Tujuan Penelitian ........................................................................... 4 
+1.4 
+Manfaat Penelitian ......................................................................... 4 
+1.5 
+Kebaruan ....................................................................................... 5 
+1.6 
+Kerangka Penulisan ....................................................................... 5 
+BAB II  TINJAUAN PUSTAKA ................................................................ 7 
+2.1 Pencapaian Terdahulu ....................................................................... 7 
+2.2 Tinjauan Teoritis ............................................................................. 12 
+BAB III  TAHAPAN PELAKSANAAN .................................................. 18 
+3.1 Langkah-langkah Pelaksanaan ........................................................ 18 
+3.2 Tahap Penerapan Algoritma ............................................................ 21 
+
+---PAGE 2
+x 
+ 
+3.3 Metode Pengembangan Perangkat Lunak ....................................... 24 
+3.4 Metode Pengujian............................................................................ 26 
+BAB IV PERANCANGAN ...................................................................... 28 
+4.1 Analisis Sistem Terdahulu .............................................................. 28 
+4.2 Spesifikasi Kebutuhan Sistem Baru ................................................ 29 
+4.3 Pembuatan Model............................................................................ 30 
+4.4 Perancangan Sistem ........................................................................ 38 
+4.5 Skenario Pengujian.......................................................................... 48 
+BAB V HASIL DAN PEMBAHASAN .................................................... 51 
+5.1 Hasil ................................................................................................ 51 
+5.2 Uji Coba Hasil Pengujian ................................................................ 60 
+BAB VI  PENUTUP ................................................................................. 67 
+6.1 Kesimpulan ..................................................................................... 67 
+6.2 Saran ................................................................................................ 68 
+DAFTAR PUSTAKA ............................................................................... 69 
+LAMPIRAN .............................................................................................. 73 
+ 
+
+===== Daftar Gambar.pdf pages 1
+---PAGE 1
+xi 
+ 
+DAFTAR GAMBAR 
+ 
+Gambar 3.1 Langkah-Langkah Perancangan ..................................................18 
+Gambar 3.2 Tahap Penerapan Algoritma .......................................................21 
+Gambar 3.3 Secure Software Development Life Cycle ..................................24 
+Gambar 3.4 Topologi Jaringan Pengujian ......................................................26 
+Gambar 4.1 Tahapan Penerapan Algoritma ....................................................30 
+Gambar 4.2 Pre-processing .............................................................................32 
+Gambar 4.3 Proses Pemblokiran URL ............................................................37 
+Gambar 4.4 Payload Pemicu ...........................................................................38 
+Gambar 4.5 Flowchart Sistem Deteksi dan Blokir .........................................39 
+Gambar 4.6 Use Case .....................................................................................40 
+Gambar 4.7 Activity Diagram: User ...............................................................43 
+Gambar 4.8 Activity Diagram: Dashboard Monitoring ..................................44 
+Gambar 4.9 Activity Diagram: View Network Log .......................................45 
+Gambar 4.10 Activity Diagram: Receiving Alert ...........................................46 
+Gambar 4.11 Activity Diagram: Intrusion Detection .....................................46 
+Gambar 4.12 Activity Diagram: Classifying URL using trained LLM ..........47 
+Gambar 4.13 Activity Gambar: Showing Alert & block Malicious URL access
+ ....................................................................................................................... 48 
+Gambar 5.1 Hasil pengujian Akurasi dan Confusion Matrix pada model LLM
+ ........................................................................................................................51 
+Gambar 5.2 Konfigurasi predict.py ................................................................53 
+Gambar 5.3 Konfigurasi llm_predict_service.service ....................................54 
+Gambar 5.4 Konfigurasi Squid Proxy ............................................................54 
+Gambar 5.5 Konfigurasi URL_checker.sh .....................................................55 
+Gambar 5.6 Konfigurasi ossec.conf ................................................................56 
+Gambar 5.7 Konfigurasi local_rules.xml ........................................................57 
+Gambar 5.9 Dashboard Wazuh .......................................................................58 
+Gambar 5.8 Halaman login Wazuh ................................................................58 
+Gambar 5.10 Dashboard Threat Hunting ........................................................59 
+ 
+  
+ 
+
+===== Daftar Tabel.pdf pages 1
+---PAGE 1
+xii 
+ 
+DAFTAR TABEL 
+ 
+Tabel 2.1 Penelusuran Literatur ........................................................................7 
+Tabel 4.1 Tabel Kebutuhan Perangkat Lunak ................................................29 
+Tabel 4.2 Tabel Kebutuhan Perangkat Keras .................................................30 
+Tabel 4.3 Accessing URL ...............................................................................40 
+Tabel 4.4 Dashboard Monitoring ....................................................................41 
+Tabel 4.5 View Network Log .........................................................................41 
+Tabel 4.6 Receiving Alert ...............................................................................41 
+Tabel 4.7 Intrusion Detection .........................................................................41 
+Tabel 4.8 Classifying URL using trained LLM ..............................................42 
+Tabel 4.9 Showing Alert & block Malicious URL access ..............................42 
+Tabel 4.10 Pengujian White Box ....................................................................49 
+Tabel 4.11 Pengujian Black Box ....................................................................49 
+Tabel 5.1 Tabel hasil pengujian Confusion Matrix ........................................52 
+Tabel 5.2 Tabel hasil pengujian Evaluation Metrics ......................................52 
+Tabel 5.3 Pengujian White Box ......................................................................60 
+Tabel 5.4 Pengujian Black Box ......................................................................63 
+ 
+  
+ 
+ 
+
+===== Daftar Lampiran.pdf pages 1
+---PAGE 1
+xiii 
+ 
+DAFTAR LAMPIRAN 
+ 
+Lampiran 1 Formulir Pengajuan Skripsi/TA............................................. 73 
+Lampiran 2 Formulir Persetujuan Penulisan Skripsi/TA .......................... 74 
+Lampiran 3 Formulir Pengajuan Sidang Skripsi/TA ................................ 75 
+Lampiran 4 Form Revisi Penguji I ............................................................ 76 
+Lampiran 5 Form Revisi Penguji II .......................................................... 77 
+Lampiran 6 Bukti Percakapan Bimbingan ................................................ 80 
+Lampiran 7 Transkrip Nilai Sementara ..................................................... 82 
+Lampiran 8 Transkrip JSDP ...................................................................... 86 
+Lampiran 9 Hasil Similarity ...................................................................... 87 
+ 
+
+===== Pendahuluan.pdf pages 6
+---PAGE 1
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Pengembangan SIEM Wazuh untuk Mencegah Akses URL 
+Berbahaya dengan Large Language Model Berbasis BERT 
+ 
+ 
+ 
+TUGAS AKHIR 
+ 
+        Coenraad Samuel Marco Hursepuny 
+                                  2021071017 
+ 
+ 
+ 
+PROGRAM STUDI INFORMATIKA  
+FAKULTAS TEKNOLOGI DAN DESAIN 
+ UNIVERSITAS PEMBANGUNAN JAYA 
+2025 
+ 
+ 
+
+---PAGE 2
+ii 
+ 
+Pengembangan SIEM Wazuh untuk Mencegah Akses URL 
+Berbahaya dengan Large Language Model Berbasis BERT 
+ 
+ 
+ 
+ 
+TUGAS AKHIR 
+ 
+Diajukan untuk memenuhi salah satu syarat memperoleh Gelar Sarjana dalam 
+Bidang Informatika pada Fakultas Teknologi dan Desain, Universitas 
+Pembangunan Jaya 
+ 
+ 
+Coenraad Samuel Marco Hursepuny 
+202171017 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PROGRAM STUDI INFORMATIKA  
+FAKULTAS TEKNOLOGI DAN DESAIN 
+ UNIVERSITAS PEMBANGUNAN JAYA 
+2025 
+ 
+
+---PAGE 3
+ 
+ 
+PERSETUJUAN DOSEN PEMBIMBING TUGAS AKHIR 
+ 
+Pengembangan SIEM Wazuh untuk mencegah akses URL Berbahaya 
+dengan Large Language Model berbasis BERT  
+ 
+Nama 
+:
+Coenraad Samuel Marco Hursepuny 
+NIM 
+:
+2021071017 
+Program Studi 
+:
+Informatika 
+ 
+Telah diperiksa dan disetujui untuk diajukan dan dipertahankan dalam 
+Sidang Tugas Akhir guna memperoleh gelar Sarjana Komputer Strata Satu 
+pada Program Studi Informatika, Fakultas Teknologi dan Desain, 
+Universitas Pembangunan Jaya. 
+ 
+ 
+ 
+Tangerang Selatan, 7 Juli 2025 
+Menyetujui, 
+ 
+Pembimbing 
+ 
+ 
+ 
+Hendi Hermawan, S.T., M.T.I. 
+NIP.: 08.0714.008 
+ 
+ 
+Kepala Program Studi 
+ 
+ 
+ 
+Dr. Ida Nurhaida, S.T., M.T. 
+NIP.: 08.1022.025 
+ 
+iii
+
+---PAGE 4
+iv 
+ 
+LEMBAR PENGESAHAN TUGAS AKHIR 
+  
+  
+TUGAS AKHIR  
+  
+Pengembangan SIEM Wazuh untuk mencegah akses URL Berbahaya 
+dengan Large Language Model berbasis BERT  
+ 
+oleh  
+  
+Coenraad Samuel Marco Hursepuny  
+NIM: 2021071017 
+  
+telah dinyatakan lulus dalam ujian Sarjana  
+sesuai dengan pemberitahuan pada tanggal berikut ini.  
+  
+  
+  
+ 
+Tanda Tangan Basah 
+Tanggal 
+ 
+Pembimbing:
+ 
+ 
+ 
+18 Juli 2025 
+Hendi Hermawan, S.T., M.T.I.
+NIP. 08.0714.008
+ 
+ 
+Dosen Penguji:
+ 
+ 
+Safitri Jaya, S. Kom., M.T.I.
+ 
+18 Juli 2025 
+NIP. 08.0715.008 
+ 
+ 
+Rinto Priambodo, S.T., M.T.I.
+ 
+ 
+ 
+ 
+ 
+18 Juli 2025 
+NIP. 08.0724.019 
+ 
+  
+Mengetahui, 
+Kepala Program Studi Informatika 
+Dekan Fakultas Teknologi dan Desain 
+ 
+  
+  
+  
+ 
+ 
+ 
+Dr. Ida Nurhaida, S.T., M.T. 
+Danto Sukmajati, S.T., M.Sc., Ph.D. 
+NIP. 08.1022.025
+NIP.  08.1022.024
+Tanggal: 18 Juli 2025
+Tanggal: 18 Juli 2025
+  
+
+===== Abstract.pdf pages 1
+---PAGE 1
+viii 
+ 
+ABSTRACT 
+ 
+Development of a Wazuh SIEM for Preventing Access to Malicious URLs Using 
+the Large Language Model based on BERT 
+ 
+Coenraad Samuel Marco Hursepuny.1), Hendi Hermawan, S.T., M.T.I.2) 
+1) Student of Informatics Study Program, Pembangunan Jaya University 
+2) Lecturer of Informatics Study Program, Pembangunan Jaya University 
+ 
+The threat posed by access to malicious URLs remains a significant issue in modern 
+network security, as such URLs are frequently exploited in phishing, malware 
+distribution, and data theft attacks. This study aims to develop a Security 
+Information and Event Management (SIEM) system capable of automatically 
+detecting and preventing access to malicious URLs. The system is built using 
+Wazuh as the SIEM platform and leverages a BERT-based Large Language Model 
+(LLM) for URL classification. The methodology involves training the LLM on a 
+labeled URL dataset, integrating the model into Wazuh via a Flask API, and 
+implementing an Active Response mechanism to block harmful access in real time. 
+Experimental results demonstrate that the system can detect and prevent malicious 
+URL access with accuracy 98%, precision 97%, recall 98% and F1-score 98%. In 
+conclusion, integrating LLM into Wazuh enhances the SIEM’s ability to respond to 
+threats automatically and efficiently, able to show the alert directly on the SIEM 
+and offering a practical contribution to network cybersecurity. 
+ 
+Keywords: Large Language Model, BERT, Malicious URL, SIEM, Wazuh
+
+===== Abstrak.pdf pages 1
+---PAGE 1
+vii 
+ 
+ABSTRAK 
+ 
+Pengembangan SIEM Wazuh untuk mencegah akses URL Berbahaya dengan 
+Large Language Model berbasis BERT  
+ 
+Coenraad Samuel Marco Hursepuny.1), Hendi Hermawan, S.T., M.T.I.2) 
+1) Mahasiswa Program Studi Informatika, Universitas Pembangunan Jaya 
+2) Dosen Program Studi Informatika, Universitas Pembangunan Jaya 
+ 
+Ancaman akses terhadap URL berbahaya (malicious URL) menjadi salah satu 
+masalah signifikan dalam keamanan jaringan modern, karena sering dimanfaatkan 
+dalam serangan phishing, malware, dan pencurian data. Penelitian ini bertujuan 
+untuk mengembangkan sistem Security Information and Event Management 
+(SIEM) yang mampu mendeteksi dan mencegah akses ke URL berbahaya secara 
+otomatis. Sistem dibangun menggunakan Wazuh sebagai platform SIEM dan 
+memanfaatkan Large Language Model (LLM) berbasis BERT untuk klasifikasi 
+URL. Metodologi yang digunakan mencakup pelatihan model LLM dengan dataset 
+URL, integrasi model ke dalam sistem Wazuh melalui API Flask, serta penerapan 
+Active Response untuk memblokir akses berbahaya secara real-time. Hasil 
+pengujian menunjukkan bahwa sistem mampu mendeteksi dan mencegah akses ke 
+URL berbahaya dengan hasil nilai akurasi 98%, precision 97%, recall 98% dan F1-
+score 98%. Kesimpulannya, hasil dan integrasi LLM ke dalam Wazuh dapat 
+meningkatkan kapabilitas SIEM dalam merespons ancaman secara otomatis, 
+efisien, dapat ditunjukkan pada sistem SIEM dengan baik dan jelas, serta 
+memberikan kontribusi nyata dalam meningkatkan keamanan siber jaringan. 
+ 
+Kata Kunci: Large Language Model, BERT, URL berbahaya, SIEM, Wazuh. 
+ 
+ 
