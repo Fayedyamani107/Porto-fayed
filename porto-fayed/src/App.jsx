@@ -4,7 +4,6 @@ import Lenis from 'lenis';
 import { gsap, ScrollTrigger } from './lib/gsapSetup';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import SectionRail from './components/SectionRail';
 import Marquee from './components/Marquee';
 import About from './components/About';
 import SkillsRow from './components/SkillsRow';
@@ -302,7 +301,6 @@ export default function App() {
         scrolled={scrolled}
         onMenuOpenChange={handleMenuOpenChange}
       />
-      <SectionRail activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="relative z-10 flex-1">
         <Hero onNavigate={scrollToSection} onOpenShowreel={() => setShowreelOpen(true)} />
